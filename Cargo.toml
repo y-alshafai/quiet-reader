@@ -1,0 +1,107 @@
+[package]
+name = "quiet-reader"
+version = "1.0.0"
+authors = ["y-alshafai"]
+repository = "https://github.com/y-alshafai/quiet-reader"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+description = "A light glass reader for PDF, e-books, comics and documents on Windows 11 on ARM"
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
+strip = true
+
+# Used once when a file is opened: small matters more than fast.
+[profile.release.package.stet]
+opt-level = "s"
+[profile.release.package.stet-core]
+opt-level = "s"
+[profile.release.package.stet-engine]
+opt-level = "s"
+[profile.release.package.stet-fonts]
+opt-level = "s"
+[profile.release.package.stet-graphics]
+opt-level = "s"
+[profile.release.package.stet-ops]
+opt-level = "s"
+[profile.release.package.stet-pdf]
+opt-level = "s"
+[profile.release.package.office_oxide]
+opt-level = "s"
+[profile.release.package.quick-xml]
+opt-level = "s"
+[profile.release.package.moxcms]
+opt-level = "s"
+[profile.release.package.eruditio]
+opt-level = "s"
+
+[dependencies]
+mupdf = { version = "0.8.0", default-features = false, features = ["base14-fonts", "xps", "svg", "cbz", "img", "html", "epub", "brotli"] }
+mupdf-sys = { version = "=0.8.0", default-features = false }
+eruditio = { git = "https://github.com/DevExzh/eruditio", rev = "59d715c891101be283fda44ca705f88c4b7cf903", default-features = false }
+djvu-rs = { version = "=1.0.0-rc.3", features = ["pdf", "parallel"] }
+rar-reader = "0.1.0"
+sevenz-rust2 = "0.30.0"
+zip = { version = "8.1.0", default-features = false, features = ["deflate"] }
+office_oxide = "=0.1.17"
+stet = { path = "vendor/stet", default-features = false, features = ["pdf-output"] }
+jxl-oxide = { version = "0.12", default-features = false }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+windows = { version = "0.101.0", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Globalization",
+    "Graphics_Imaging",
+    "Media_Core",
+    "Media_Ocr",
+    "Media_Playback",
+    "Media_SpeechSynthesis",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging",
+    "Win32_Graphics_Printing",
+    "Win32_Networking_WinHttp",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_Storage_Xps",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Controls",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_Ime",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-core = "0.101.0"
+windows-numerics = "0.101.0"
+
+[build-dependencies]
+embed-resource = "3.0.12"

@@ -1,0 +1,55 @@
+Quiet Reader
+Version 1.0.0
+
+Quiet Reader opens PDF files, e-books, comics, DjVu, Office documents, text
+and pictures in one small window. The pages are drawn by MuPDF, the engine
+that SumatraPDF also uses.
+
+Written in Rust. Made for Windows 11 on ARM: 100% native ARM64, with no
+emulation. It does not run on Intel or AMD PCs.
+
+START
+
+Portable copy: extract the ZIP to a folder you will keep, then open
+QuietReader.exe. You can also drop files on its window. Press F1 for help and
+Ctrl+K to see every command.
+
+To open files with a double click, run the command "Add Quiet Reader to the
+Open with menu", then choose it in Windows with Open with.
+
+SAVING
+
+Nothing is asked when you close. New marks are written into the PDF, and a
+short message says so. In Settings, Memory, you can choose to change PDF files
+only with Ctrl+S: the marks then stay in the memory.
+
+MEMORY
+
+Your marks, notes, bookmarks, last pages and references are kept apart from
+your documents. If a document is deleted, moved or renamed, they stay. Open the
+same document again and they come back by themselves. In Settings, Memory, you
+choose the folder, see everything it knows and read how it works.
+
+PRIVACY
+
+Everything stays on this PC. There is no account or telemetry. The program
+goes online only when you press "Look up online" for a reference. It then
+sends the DOI, arXiv number or ISBN, and nothing else, to doi.org or
+openlibrary.org. The history keeps the names and places of the last 300 files
+you opened. You can empty it or turn it off in Settings. The program also
+keeps the memory described above, which is not encrypted. The command "Forget
+the history and the whole memory" removes both.
+
+Settings and memory are in %APPDATA%\Quiet Reader, or in the folder that you
+chose. If a folder named data stands beside
+QuietReader.exe, everything is kept there instead.
+
+REMOVE
+
+Installed copy: uninstall it in the settings of Windows. It asks before it
+deletes your marks and settings. Portable copy: run "Remove Quiet Reader from
+the Open with menu" if you added it, delete the program, and delete the
+settings folder.
+
+GNU Affero General Public License 3.0 or later. Credits are in
+ThirdPartyNotices.txt.

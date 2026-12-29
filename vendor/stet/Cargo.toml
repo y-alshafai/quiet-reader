@@ -1,0 +1,24 @@
+# stet 0.13.0 from crates.io, with one change: its 35 fonts are packed (fonts.lzma) and unpacked when a document asks for one.
+[package]
+name = "stet"
+version = "0.13.0"
+edition = "2024"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/AndyCappDev/stet"
+description = "PostScript Level 3 interpreter, with packed fonts"
+publish = false
+
+[features]
+default = ["render", "pdf-output"]
+render = ["dep:stet-render"]
+pdf-output = ["dep:stet-pdf"]
+
+[dependencies]
+stet-core = "=0.13.0"
+stet-engine = "=0.13.0"
+stet-fonts = "=0.13.0"
+stet-graphics = "=0.13.0"
+stet-ops = "=0.13.0"
+stet-pdf = { version = "=0.13.0", optional = true }
+stet-render = { version = "=0.13.0", optional = true, default-features = false, features = ["parallel", "ps-device"] }
+lzma-rust2 = { version = "0.27", default-features = false, features = ["std"] }
